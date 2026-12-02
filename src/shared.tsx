@@ -6,7 +6,7 @@ import type { Blog, Theme } from './blogs';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Blog / Content Website')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Blog (Prototype) and would like my own blog website.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Blog (Prototype) and would like my own blog website.`)}`;
 
 /* ---------- routing: "#/food/post/crispy-masala-dosa" -> ["food", "post", "crispy-masala-dosa"] ---------- */
 

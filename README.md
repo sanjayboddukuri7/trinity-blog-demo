@@ -1,4 +1,4 @@
-# Trinity Blog (Prototype)
+# Blog (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what a blog website is** and shows **4 sample blogs**.
 

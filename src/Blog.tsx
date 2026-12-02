@@ -197,7 +197,7 @@ export function BlogHome({ blog, category }: { blog: Blog; category?: string }) 
   const featured = posts.find(p => p.featured) ?? posts[0];
   const [cat, setCat] = useState(category && blog.categories.includes(category) ? category : 'All');
   const [q, setQ] = useState('');
-  useEffect(() => { document.title = `${blog.name}${blog.business ? ' Journal' : ''} · Trinity Blog (Prototype)`; }, [blog]);
+  useEffect(() => { document.title = `${blog.name}${blog.business ? ' Journal' : ''} · Blog (Prototype)`; }, [blog]);
   useEffect(() => { setCat(category && blog.categories.includes(category) ? category : 'All'); }, [category, blog]);
 
   const filtering = cat !== 'All' || q.trim() !== '';

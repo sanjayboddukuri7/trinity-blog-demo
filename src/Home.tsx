@@ -15,7 +15,7 @@ const TRINITY_THEME: Theme = {
 export function Home() {
   useTheme(TRINITY_THEME);
   useEffect(() => {
-    document.title = 'Trinity Blog (Prototype) — blog websites by Trinity Tech';
+    document.title = 'Blog (Prototype) — blog websites by Trinity Tech';
   }, []);
 
   return (
@@ -164,7 +164,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Blog (Prototype)</b> is a prototype by Trinity Tech. Blogs, authors and comments are made up.</p>
+          <p><b className="text-white">Blog (Prototype)</b> is a prototype by Trinity Tech. Blogs, authors and comments are made up.</p>
           <TrinityCredit />
         </div>
       </footer>
