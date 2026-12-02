@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronRight, Clock, Heart, Link2, Mail, MessageCircle, MessageSquare, Search, Send, Share2, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Clock, Heart, Link2, Mail, MessageCircle, MessageSquare, Search, Send, Share2, X,
 } from 'lucide-react';
 import { BLOGS, creditUrl, fmtDate, readMins, type Blog, type Comment, type Post } from './blogs';
 import { BlockView, headingId } from './Blocks';
 import { Cover } from './Cover';
-import { Initials, PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
+import { Hero, List } from './Homes';
+import { Initials, PrototypeBar, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const sorted = (b: Blog) => [...b.posts].sort((x, y) => y.date.localeCompare(x.date));
 const neighbours = (b: Blog) => {
@@ -218,35 +219,10 @@ export function BlogHome({ blog, category }: { blog: Blog; category?: string }) 
       <Header blog={blog} />
 
       <main>
-        {blog.business ? (
-          <section className="wrap pt-12 sm:pt-16 pb-8">
-            <span className="eyebrow">The Journal</span>
-            <h1 className="mt-3 font-display text-[44px] sm:text-[64px] leading-[1.02] font-bold max-w-3xl">Ideas for a home that feels right.</h1>
-            <p className="mt-4 text-lg text-muted max-w-2xl">Design tips, colour and lighting guides and real project stories from the {blog.name} studio in Bengaluru.</p>
-          </section>
-        ) : (
-          <section className="wrap pt-10 sm:pt-14 pb-6 text-center">
-            <h1 className="font-display text-[44px] sm:text-[64px] leading-[1.02] font-bold">{blog.name}</h1>
-            <p className="mt-3 text-lg text-muted">{blog.tagline}</p>
-          </section>
-        )}
-
-        {/* featured */}
-        <section className="wrap mt-6">
-          <a href={`#/${blog.slug}/post/${featured.slug}`} className="group grid lg:grid-cols-[1.25fr_1fr] rounded-[28px] overflow-hidden border border-line bg-card">
-            <Cover cover={featured.cover} title={featured.title} w={1200} eager className="aspect-[16/10] lg:aspect-auto lg:min-h-[400px]" />
-            <div className="p-6 sm:p-10 flex flex-col justify-center">
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent text-on-accent px-3 py-1 text-xs font-bold"><Bookmark className="w-3.5 h-3.5" /> Featured · {featured.category}</span>
-              <h2 className="mt-4 font-display text-3xl sm:text-[40px] leading-[1.1] font-bold group-hover:text-accent transition-colors">{featured.title}</h2>
-              <p className="mt-3 text-muted text-[17px]">{featured.excerpt}</p>
-              <Meta blog={blog} post={featured} className="mt-5" />
-              <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-accent">Read the post <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
-            </div>
-          </a>
-        </section>
+        <Hero blog={blog} featured={featured} />
 
         {/* filter + list */}
-        <section className="wrap mt-14" id="posts">
+        <section className="wrap mt-16 sm:mt-20" id="posts">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categories">
               {['All', ...blog.categories].map(c => (
@@ -264,9 +240,7 @@ export function BlogHome({ blog, category }: { blog: Blog; category?: string }) 
             {filtering ? `${list.length} ${list.length === 1 ? 'post' : 'posts'}${cat !== 'All' ? ` in ${cat}` : ''}${term ? ` matching “${q.trim()}”` : ''}` : 'Latest posts'}
           </p>
           {list.length ? (
-            <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {list.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 0.05} className="h-full"><PostCard blog={blog} post={p} /></Reveal>)}
-            </div>
+            <List key={cat + term} blog={blog} list={list} />
           ) : (
             <div className="mt-5 rounded-3xl border border-dashed border-line p-10 text-center text-muted">
               No posts found. <button onClick={() => { setQ(''); pickCat('All'); }} className="underline underline-offset-2 text-fg">Show all posts</button>
