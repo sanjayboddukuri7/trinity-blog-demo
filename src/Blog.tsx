@@ -94,8 +94,8 @@ function Meta({ blog, post, className = '', hideAuthor = false }: { blog: Blog; 
 
 function PostCard({ blog, post }: { blog: Blog; post: Post }) {
   return (
-    <a href={`#/${blog.slug}/post/${post.slug}`} className="group flex flex-col h-full rounded-3xl overflow-hidden border border-line bg-card hover:-translate-y-1 transition-transform">
-      <Cover cover={post.cover} title={post.title} w={700} className="aspect-[16/10]" />
+    <a href={`#/${blog.slug}/post/${post.slug}`} className="group flex flex-col h-full rounded-3xl overflow-hidden border border-line bg-card hover:-translate-y-1.5 transition-all duration-500 hover:shadow-[0_30px_60px_-34px_var(--accent)]">
+      <div className="overflow-hidden"><Cover cover={post.cover} title={post.title} w={700} className="aspect-[16/10] transition-transform duration-700 ease-out group-hover:scale-[1.06]" /></div>
       <div className="p-5 flex-1 flex flex-col">
         <span className="eyebrow !tracking-[0.14em]">{post.category}</span>
         <h3 className="mt-2 font-display text-[22px] leading-snug font-bold group-hover:text-accent transition-colors">{post.title}</h3>
@@ -121,10 +121,11 @@ function Newsletter({ blog }: { blog: Blog }) {
     setSubscribed(email.trim());
   };
   return (
-    <section id="subscribe" className="no-print rounded-3xl bg-soft border border-line p-6 sm:p-10 scroll-mt-24">
-      <div className="grid xl:grid-cols-2 gap-6 items-center">
+    <section id="subscribe" className="no-print relative overflow-hidden rounded-3xl border border-line bg-[linear-gradient(140deg,color-mix(in_srgb,var(--accent)_16%,var(--soft)),var(--soft)_55%)] p-6 sm:p-10 scroll-mt-24 shadow-[0_40px_90px_-50px_var(--accent)]">
+      <Mail className="pointer-events-none absolute -right-8 -top-10 w-56 h-56 text-accent opacity-[0.07] -rotate-12" aria-hidden />
+      <div className="relative grid xl:grid-cols-2 gap-6 items-center">
         <div>
-          <Mail className="w-7 h-7 text-accent" />
+          <span className="w-12 h-12 rounded-2xl bg-accent text-on-accent grid place-items-center shadow-[0_12px_30px_-12px_var(--accent)]"><Mail className="w-6 h-6" /></span>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight">Get new posts in your inbox</h2>
           <p className="mt-2 text-muted">One email when a new {blog.slug === 'food' ? 'recipe' : blog.slug === 'travel' ? 'guide' : 'post'} is out. No spam, unsubscribe any time.</p>
         </div>
@@ -161,8 +162,10 @@ function Consult({ blog }: { blog: Blog }) {
     setSent(f.name.trim());
   };
   return (
-    <section id="consult" className="no-print rounded-3xl bg-accent text-on-accent p-6 sm:p-10 scroll-mt-24">
-      <div className="grid md:grid-cols-2 gap-8 items-center">
+    <section id="consult" className="no-print relative overflow-hidden rounded-3xl bg-accent text-on-accent p-6 sm:p-10 scroll-mt-24 shadow-[0_40px_90px_-40px_var(--accent)]">
+      <span className="pointer-events-none absolute -left-24 -bottom-24 w-72 h-72 rounded-full border-[40px] border-white/10" aria-hidden />
+      <span className="pointer-events-none absolute right-10 -top-16 w-40 h-40 rounded-full bg-white/10 blur-2xl" aria-hidden />
+      <div className="relative grid md:grid-cols-2 gap-8 items-center">
         <div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight">{blog.business?.cta}</h2>
           <p className="mt-3 opacity-85">Tell us about your home. A designer calls you back within a day for a free 20-minute chat. This is how the blog turns readers into customers.</p>
@@ -252,8 +255,11 @@ export function BlogHome({ blog, category }: { blog: Blog; category?: string }) 
           <section id="services" className="wrap mt-16 scroll-mt-24">
             <h2 className="font-display text-3xl font-bold">What we do</h2>
             <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[['Full home interiors', 'Design to handover for apartments and villas.'], ['Modular kitchens', 'Practical layouts with plenty of storage.'], ['Wardrobes', 'Floor-to-ceiling, made to measure.'], ['Design consultation', 'Colour, lighting and layout advice.']].map(([t, d]) => (
-                <div key={t} className="rounded-2xl border border-line bg-card p-5"><div className="font-semibold">{t}</div><p className="mt-1 text-sm text-muted">{d}</p></div>
+              {[['Full home interiors', 'Design to handover for apartments and villas.'], ['Modular kitchens', 'Practical layouts with plenty of storage.'], ['Wardrobes', 'Floor-to-ceiling, made to measure.'], ['Design consultation', 'Colour, lighting and layout advice.']].map(([t, d], i) => (
+                <div key={t} className="group relative overflow-hidden rounded-2xl border border-line bg-card p-5 transition-colors duration-500 hover:bg-accent hover:text-on-accent hover:border-transparent">
+                  <span className="font-display text-4xl font-bold text-accent group-hover:text-on-accent/60 transition-colors">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="mt-3 font-semibold">{t}</div><p className="mt-1 text-sm text-muted group-hover:text-on-accent/80 transition-colors">{d}</p>
+                </div>
               ))}
             </div>
           </section>
@@ -261,7 +267,9 @@ export function BlogHome({ blog, category }: { blog: Blog; category?: string }) 
 
         {/* about + newsletter / consult */}
         <section className="wrap mt-16 grid lg:grid-cols-[0.8fr_1.2fr] gap-5">
-          <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-card p-6 sm:p-8">
+            <span className="absolute inset-x-0 top-0 h-1.5 bg-accent" aria-hidden />
+            <span className="pointer-events-none absolute -right-4 -bottom-10 font-display text-[160px] leading-none font-bold text-accent opacity-[0.06]" aria-hidden>{blog.author.initials}</span>
             <Initials text={blog.author.initials} size="lg" />
             <div className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-muted">{blog.business ? 'Written by' : 'About the author'}</div>
             <div className="mt-1 font-display text-2xl font-bold">{blog.author.name}</div>
@@ -359,7 +367,7 @@ function Comments({ blog, post }: { blog: Blog; post: Post }) {
           );
         })}
       </ul>
-      <form onSubmit={submit} noValidate className="mt-6 rounded-2xl border border-line bg-card p-5 space-y-3">
+      <form onSubmit={submit} noValidate className="mt-6 rounded-2xl border border-line bg-card p-5 space-y-3 shadow-[0_30px_70px_-40px_var(--accent)] ring-1 ring-accent/15">
         <div className="font-semibold">Leave a comment</div>
         <input aria-label="Your name" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" className="field" />
         <textarea aria-label="Your comment" value={text} onChange={e => setText(e.target.value)} placeholder="Share your thoughts or ask a question…" rows={3} className="field h-auto py-3 resize-y" />
